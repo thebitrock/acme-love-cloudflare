@@ -28,11 +28,8 @@ const solver = createCloudflareDns01Solver({
   apiToken: process.env.CF_API_TOKEN!,
 });
 
-// Solve challenges automatically
+// Solve challenges; acme-love removes the TXT records when it is done
 const ready = await account.solveDns01(order, solver);
-
-// Remove all _acme-challenge TXT records
-await solver.cleanupAll();
 
 // Finalize and download certificate
 const { derBase64Url } = await createAcmeCsr(['example.com', '*.example.com'], algo);
@@ -61,7 +58,7 @@ const solver = createCloudflareDns01Solver({
 
 ## Cleanup
 
-After certificate issuance, remove all `_acme-challenge` TXT records created during the solve:
+`account.solveDns01()` calls `cleanup` for every record it published (acme-love 2.8+), so nothing is left behind. If you call `setDns` yourself, remove the records with:
 
 ```typescript
 await solver.cleanupAll();
@@ -76,7 +73,7 @@ await solver.cleanup(preparation);
 ## Requirements
 
 - Node.js >= 22
-- acme-love >= 2.0.0
+- acme-love >= 2.2.1 (4.x supported)
 - Cloudflare API token with `Zone.DNS` edit permissions
 
 ## License

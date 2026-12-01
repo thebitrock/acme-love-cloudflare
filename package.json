@@ -70,7 +70,7 @@
     "@types/node": "^25.1.0",
     "@typescript-eslint/eslint-plugin": "^8.54.0",
     "@typescript-eslint/parser": "^8.54.0",
-    "acme-love": "^2.2.1",
+    "acme-love": "^4.0.0",
     "conventional-changelog-conventionalcommits": "^9.1.0",
     "eslint": "^9.39.2",
     "eslint-config-prettier": "^10.1.8",

@@ -98,7 +98,9 @@ export function createCloudflareDns01Solver(
     propagationInterval = 5_000,
     propagationTimeout = 120_000,
   } = config;
+  // Keyed by name and value: a domain and its wildcard share one TXT name.
   const recordIds = new Map<string, string>();
+  const key = (p: ChallengePreparation): string => `${p.target} ${p.value}`;
   const preparations: ChallengePreparation[] = [];
 
   async function getZoneId(target: string): Promise<string> {
@@ -124,7 +126,7 @@ export function createCloudflareDns01Solver(
       },
     );
 
-    recordIds.set(preparation.target, record.id);
+    recordIds.set(key(preparation), record.id);
   };
 
   const waitFor = async (preparation: ChallengePreparation): Promise<void> => {
@@ -148,7 +150,8 @@ export function createCloudflareDns01Solver(
   };
 
   const cleanup = async (preparation: ChallengePreparation): Promise<void> => {
-    const recordId = recordIds.get(preparation.target);
+    // acme-love calls cleanup itself; a second call for the same record is a no-op.
+    const recordId = recordIds.get(key(preparation));
     if (!recordId) return;
 
     const zoneId = await getZoneId(preparation.target);
@@ -157,7 +160,7 @@ export function createCloudflareDns01Solver(
       method: "DELETE",
     });
 
-    recordIds.delete(preparation.target);
+    recordIds.delete(key(preparation));
   };
 
   const cleanupAll = async (): Promise<void> => {
