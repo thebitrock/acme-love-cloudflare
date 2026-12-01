@@ -1,3 +1,9 @@
+## [1.1.1](https://github.com/thebitrock/acme-love-cloudflare/compare/v1.1.0...v1.1.1) (2026-12-01)
+
+### Bug Fixes
+
+- remove both TXT records of a domain and its wildcard ([70a5478](https://github.com/thebitrock/acme-love-cloudflare/commit/70a54787f3a8de54ab5c9e49763309552cf9ac07))
+
 ## [1.1.0](https://github.com/thebitrock/acme-love-cloudflare/compare/v1.0.1...v1.1.0) (2026-02-01)
 
 ### Features
